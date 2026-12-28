@@ -1,24 +1,24 @@
-\# VisualIQGenerator
+﻿# VisualIQGenerator
 
 
 
-\*\*A Rule-Based Visual Intelligence and Mathematical Reasoning Question Generator\*\*
+**A Rule-Based Visual Intelligence and Mathematical Reasoning Question Generator**
 
 
 
-!\[Python](https://img.shields.io/badge/Python-3.11-blue)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
 
-!\[Flask](https://img.shields.io/badge/Framework-Flask-lightgrey)
+![Flask](https://img.shields.io/badge/Framework-Flask-lightgrey)
 
-!\[Tests](https://img.shields.io/badge/Tests-566%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-566%20passing-brightgreen)
 
-!\[License](https://img.shields.io/badge/License-MIT-green)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-!\[Status](https://img.shields.io/badge/Status-In%20Development-orange)
+![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 
 
 
-\## Project Overview
+## Project Overview
 
 
 
@@ -30,7 +30,7 @@ The project aims to develop a rule-based system capable of dynamically generatin
 
 
 
-Unlike traditional question-bank applications, VisualIQGenerator focuses on \*\*generating new questions through explicit algorithms and predefined logical rules\*\*, rather than retrieving questions from a fixed collection.
+Unlike traditional question-bank applications, VisualIQGenerator focuses on **generating new questions through explicit algorithms and predefined logical rules**, rather than retrieving questions from a fixed collection.
 
 
 
@@ -38,7 +38,7 @@ The system is designed around several independent components, including question
 
 
 
-\*\*Project Status: Active Development\*\*
+**Project Status: Active Development**
 
 
 
@@ -46,7 +46,7 @@ This project is not yet complete and has not yet been submitted or presented as 
 
 
 
-\## Project Goals
+## Project Goals
 
 
 
@@ -54,25 +54,25 @@ The main goals of VisualIQGenerator are:
 
 
 
-\- Develop a rule-based question-generation engine.
+- Develop a rule-based question-generation engine.
 
-\- Generate visual and mathematical reasoning questions dynamically.
+- Generate visual and mathematical reasoning questions dynamically.
 
-\- Support multiple question categories and difficulty levels.
+- Support multiple question categories and difficulty levels.
 
-\- Implement independent solvers to verify generated answers.
+- Implement independent solvers to verify generated answers.
 
-\- Validate questions and answer options programmatically.
+- Validate questions and answer options programmatically.
 
-\- Render visual questions using SVG.
+- Render visual questions using SVG.
 
-\- Provide a web-based environment for students.
+- Provide a web-based environment for students.
 
-\- Build a modular and extensible architecture that supports future question types.
+- Build a modular and extensible architecture that supports future question types.
 
 
 
-\## Implemented Features
+## Implemented Features
 
 
 
@@ -80,7 +80,7 @@ The following components have been implemented:
 
 
 
-\### 1. Question Generation
+### 1. Question Generation
 
 
 
@@ -88,21 +88,21 @@ The generation engine currently supports several categories:
 
 
 
-\- \*\*Rotation and Symmetry:\*\* Visual rotation patterns and symmetry-based reasoning.
+- **Rotation and Symmetry:** Visual rotation patterns and symmetry-based reasoning.
 
-\- \*\*Counting Questions:\*\* Questions involving counting objects and visual properties.
+- **Counting Questions:** Questions involving counting objects and visual properties.
 
-\- \*\*Number Sequences:\*\* Mathematical sequences generated through explicit rules.
+- **Number Sequences:** Mathematical sequences generated through explicit rules.
 
-\- \*\*Visual Matrices:\*\* 2×2 matrix-based reasoning questions.
+- **Visual Matrices:** 2Ã—2 matrix-based reasoning questions.
 
-\- \*\*Geometric Patterns:\*\* Patterns involving horizontal, vertical, and diagonal lines.
+- **Geometric Patterns:** Patterns involving horizontal, vertical, and diagonal lines.
 
-\- \*\*Composite Rules:\*\* Questions combining multiple visual or mathematical properties.
+- **Composite Rules:** Questions combining multiple visual or mathematical properties.
 
 
 
-\### 2. Difficulty Levels
+### 2. Difficulty Levels
 
 
 
@@ -110,11 +110,11 @@ Question generation supports three difficulty levels:
 
 
 
-\- Easy
+- Easy
 
-\- Medium
+- Medium
 
-\- Hard
+- Hard
 
 
 
@@ -122,7 +122,7 @@ The complexity of the generated patterns and rules varies according to the selec
 
 
 
-\### 3. Independent Solvers
+### 3. Independent Solvers
 
 
 
@@ -134,7 +134,7 @@ This separation allows answer verification without relying exclusively on the or
 
 
 
-\### 4. Answer Option Generation
+### 4. Answer Option Generation
 
 
 
@@ -146,7 +146,7 @@ Dedicated option-generation modules are implemented for different question categ
 
 
 
-\### 5. Question Validation
+### 5. Question Validation
 
 
 
@@ -158,7 +158,7 @@ The validation layer is designed to identify inconsistencies and invalid questio
 
 
 
-\### 6. SVG Rendering
+### 6. SVG Rendering
 
 
 
@@ -170,7 +170,7 @@ Separate rendering modules handle general visual figures and geometric line patt
 
 
 
-\### 7. Web Application
+### 7. Web Application
 
 
 
@@ -178,17 +178,17 @@ A Flask-based web application provides:
 
 
 
-\- Student entry and session management.
+- Student entry and session management.
 
-\- Question presentation.
+- Question presentation.
 
-\- Answer submission.
+- Answer submission.
 
-\- Question navigation.
+- Question navigation.
 
-\- Student results.
+- Student results.
 
-\- Leaderboard functionality.
+- Leaderboard functionality.
 
 
 
@@ -196,7 +196,7 @@ The web interface is still under development and may require further refinement.
 
 
 
-\## System Architecture
+## System Architecture
 
 
 
@@ -208,103 +208,103 @@ VisualIQGenerator uses a modular architecture that separates the main responsibi
 
 VisualIQGenerator/
 
-│
+â”‚
 
-├── app.py
+â”œâ”€â”€ app.py
 
-│
+â”‚
 
-├── engine/
+â”œâ”€â”€ engine/
 
-│   ├── generator.py
+â”‚   â”œâ”€â”€ generator.py
 
-│   ├── rules.py
+â”‚   â”œâ”€â”€ rules.py
 
-│   ├── composite\_rules.py
+â”‚   â”œâ”€â”€ composite_rules.py
 
-│   ├── option\_generator.py
+â”‚   â”œâ”€â”€ option_generator.py
 
-│   ├── solver.py
+â”‚   â”œâ”€â”€ solver.py
 
-│   ├── validator.py
+â”‚   â”œâ”€â”€ validator.py
 
-│   │
+â”‚   â”‚
 
-│   ├── matrix\_generator.py
+â”‚   â”œâ”€â”€ matrix_generator.py
 
-│   ├── matrix\_option\_generator.py
+â”‚   â”œâ”€â”€ matrix_option_generator.py
 
-│   ├── matrix\_solver.py
+â”‚   â”œâ”€â”€ matrix_solver.py
 
-│   ├── matrix\_validator.py
+â”‚   â”œâ”€â”€ matrix_validator.py
 
-│   │
+â”‚   â”‚
 
-│   ├── geometry\_generator.py
+â”‚   â”œâ”€â”€ geometry_generator.py
 
-│   ├── geometry\_option\_generator.py
+â”‚   â”œâ”€â”€ geometry_option_generator.py
 
-│   ├── geometry\_solver.py
+â”‚   â”œâ”€â”€ geometry_solver.py
 
-│   ├── geometry\_validator.py
+â”‚   â”œâ”€â”€ geometry_validator.py
 
-│   │
+â”‚   â”‚
 
-│   ├── results.py
+â”‚   â”œâ”€â”€ results.py
 
-│   └── storage.py
+â”‚   â””â”€â”€ storage.py
 
-│
+â”‚
 
-├── renderer/
+â”œâ”€â”€ renderer/
 
-│   ├── svg\_renderer.py
+â”‚   â”œâ”€â”€ svg_renderer.py
 
-│   └── geometry\_renderer.py
+â”‚   â””â”€â”€ geometry_renderer.py
 
-│
+â”‚
 
-├── templates/
+â”œâ”€â”€ templates/
 
-│   ├── index.html
+â”‚   â”œâ”€â”€ index.html
 
-│   ├── start.html
+â”‚   â”œâ”€â”€ start.html
 
-│   └── leaderboard.html
+â”‚   â””â”€â”€ leaderboard.html
 
-│
+â”‚
 
-├── static/
+â”œâ”€â”€ static/
 
-│   └── style.css
+â”‚   â””â”€â”€ style.css
 
-│
+â”‚
 
-├── data/
+â”œâ”€â”€ data/
 
-│
+â”‚
 
-├── tests/
+â”œâ”€â”€ tests/
 
-│
+â”‚
 
-├── web/
+â”œâ”€â”€ web/
 
-│
+â”‚
 
-├── requirements.txt
+â”œâ”€â”€ requirements.txt
 
-├── pytest.ini
+â”œâ”€â”€ pytest.ini
 
-├── LICENSE
+â”œâ”€â”€ LICENSE
 
-└── README.md
+â””â”€â”€ README.md
 
 ```
 
 
 
-\### Main Components
+### Main Components
 
 
 
@@ -330,7 +330,7 @@ VisualIQGenerator/
 
 
 
-\## Question Generation Workflow
+## Question Generation Workflow
 
 
 
@@ -338,25 +338,25 @@ The general question-generation pipeline follows these stages:
 
 
 
-1\. \*\*Category Selection:\*\* Select a question category.
+1. **Category Selection:** Select a question category.
 
-2\. \*\*Difficulty Selection:\*\* Determine the desired difficulty level.
+2. **Difficulty Selection:** Determine the desired difficulty level.
 
-3\. \*\*Rule Selection:\*\* Choose the underlying logical or mathematical rule.
+3. **Rule Selection:** Choose the underlying logical or mathematical rule.
 
-4\. \*\*Question Generation:\*\* Generate the question using the selected rule.
+4. **Question Generation:** Generate the question using the selected rule.
 
-5\. \*\*Answer Generation:\*\* Determine the correct answer.
+5. **Answer Generation:** Determine the correct answer.
 
-6\. \*\*Option Generation:\*\* Create alternative multiple-choice answers.
+6. **Option Generation:** Create alternative multiple-choice answers.
 
-7\. \*\*Independent Solving:\*\* Use the solver module to analyze the question.
+7. **Independent Solving:** Use the solver module to analyze the question.
 
-8\. \*\*Validation:\*\* Check the question and answer options for consistency.
+8. **Validation:** Check the question and answer options for consistency.
 
-9\. \*\*Visual Rendering:\*\* Render the question as SVG when applicable.
+9. **Visual Rendering:** Render the question as SVG when applicable.
 
-10\. \*\*Presentation:\*\* Display the question through the web application.
+10. **Presentation:** Display the question through the web application.
 
 
 
@@ -364,7 +364,7 @@ The separation of these stages is intended to improve maintainability, testabili
 
 
 
-\## Technologies Used
+## Technologies Used
 
 
 
@@ -390,37 +390,37 @@ The separation of these stages is intended to improve maintainability, testabili
 
 
 
-\## Installation and Setup
+## Installation and Setup
 
 
 
-\### Prerequisites
+### Prerequisites
 
 
 
-\- Python 3.11 or a compatible Python version.
+- Python 3.11 or a compatible Python version.
 
-\- Git.
+- Git.
 
-\- A terminal or command-line interface.
+- A terminal or command-line interface.
 
 
 
-\### 1. Clone the Repository
+### 1. Clone the Repository
 
 
 
 ```bash
 
-git clone https://github.com/YOUR\_USERNAME/VisualIQGenerator.git
+git clone https://github.com/sophiedlk/-VisualIQGenerator.git
 
-cd VisualIQGenerator
+cd -VisualIQGenerator
 
 ```
 
 
 
-\### 2. Create a Virtual Environment
+### 2. Create a Virtual Environment
 
 
 
@@ -432,23 +432,23 @@ python -m venv .venv
 
 
 
-\### 3. Activate the Environment
+### 3. Activate the Environment
 
 
 
-\*\*Windows PowerShell:\*\*
+**Windows PowerShell:**
 
 
 
 ```powershell
 
-.\\.venv\\Scripts\\Activate.ps1
+.\.venv\\Scripts\\Activate.ps1
 
 ```
 
 
 
-\*\*macOS / Linux:\*\*
+**macOS / Linux:**
 
 
 
@@ -460,7 +460,7 @@ source .venv/bin/activate
 
 
 
-\### 4. Install Dependencies
+### 4. Install Dependencies
 
 
 
@@ -472,7 +472,7 @@ python -m pip install -r requirements.txt
 
 
 
-\## Running the Application
+## Running the Application
 
 
 
@@ -504,7 +504,7 @@ The application currently uses Flask's development server. It is not yet configu
 
 
 
-\## Running Tests
+## Running Tests
 
 
 
@@ -536,7 +536,7 @@ python -m pytest --cov=engine --cov=renderer --cov-report=term-missing
 
 
 
-\*\*Latest recorded test result: 566 passed.\*\*
+**Latest recorded test result: 566 passed.**
 
 
 
@@ -544,7 +544,7 @@ Test results may change as the project continues to evolve.
 
 
 
-\## Current Development Status
+## Current Development Status
 
 
 
@@ -560,21 +560,21 @@ Areas that may require additional development include:
 
 
 
-\- Expanding and refining question-generation rules.
+- Expanding and refining question-generation rules.
 
-\- Improving difficulty calibration.
+- Improving difficulty calibration.
 
-\- Increasing test coverage and handling additional edge cases.
+- Increasing test coverage and handling additional edge cases.
 
-\- Reviewing the consistency of generated questions and answer options.
+- Reviewing the consistency of generated questions and answer options.
 
-\- Improving the student and teacher interfaces.
+- Improving the student and teacher interfaces.
 
-\- Refining result management and reporting.
+- Refining result management and reporting.
 
-\- Improving documentation and technical explanations.
+- Improving documentation and technical explanations.
 
-\- Conducting broader evaluation of generated questions.
+- Conducting broader evaluation of generated questions.
 
 
 
@@ -582,7 +582,7 @@ These are development goals, not claims that all features are already available.
 
 
 
-\## Future Development
+## Future Development
 
 
 
@@ -590,25 +590,25 @@ Potential future directions include:
 
 
 
-\- Additional visual reasoning categories.
+- Additional visual reasoning categories.
 
-\- More complex matrix-generation algorithms.
+- More complex matrix-generation algorithms.
 
-\- Configurable rule combinations.
+- Configurable rule combinations.
 
-\- More advanced question validation.
+- More advanced question validation.
 
-\- Improved teacher-oriented functionality.
+- Improved teacher-oriented functionality.
 
-\- Student performance analysis.
+- Student performance analysis.
 
-\- Better question customization and difficulty control.
+- Better question customization and difficulty control.
 
-\- Additional integration and end-to-end testing.
+- Additional integration and end-to-end testing.
 
 
 
-\## Academic Context
+## Academic Context
 
 
 
@@ -624,7 +624,7 @@ The purpose of publishing the repository is to maintain a transparent developmen
 
 
 
-\## Contributing
+## Contributing
 
 
 
@@ -636,7 +636,7 @@ Suggestions, bug reports, and constructive feedback are welcome. Contributions s
 
 
 
-\## License
+## License
 
 
 
@@ -644,15 +644,15 @@ This project is licensed under the MIT License.
 
 
 
-See the \[LICENSE](LICENSE) file for details.
+See the [LICENSE](LICENSE) file for details.
 
 
 
-\## Author
+## Author
 
 
 
-\*\*Sophia Delkash\*\*
+**Sophia Delkash**
 
 
 
@@ -660,5 +660,6 @@ Computer Engineering Student
 
 
 
-GitHub:(https://github.com/sophiedlk)
+[GitHub](https://github.com/sophiedlk)
+
 
