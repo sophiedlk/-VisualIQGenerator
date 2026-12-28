@@ -205,102 +205,41 @@ VisualIQGenerator uses a modular architecture that separates the main responsibi
 
 
 ```text
-
 VisualIQGenerator/
-
-â”‚
-
-â”œâ”€â”€ app.py
-
-â”‚
-
-â”œâ”€â”€ engine/
-
-â”‚   â”œâ”€â”€ generator.py
-
-â”‚   â”œâ”€â”€ rules.py
-
-â”‚   â”œâ”€â”€ composite_rules.py
-
-â”‚   â”œâ”€â”€ option_generator.py
-
-â”‚   â”œâ”€â”€ solver.py
-
-â”‚   â”œâ”€â”€ validator.py
-
-â”‚   â”‚
-
-â”‚   â”œâ”€â”€ matrix_generator.py
-
-â”‚   â”œâ”€â”€ matrix_option_generator.py
-
-â”‚   â”œâ”€â”€ matrix_solver.py
-
-â”‚   â”œâ”€â”€ matrix_validator.py
-
-â”‚   â”‚
-
-â”‚   â”œâ”€â”€ geometry_generator.py
-
-â”‚   â”œâ”€â”€ geometry_option_generator.py
-
-â”‚   â”œâ”€â”€ geometry_solver.py
-
-â”‚   â”œâ”€â”€ geometry_validator.py
-
-â”‚   â”‚
-
-â”‚   â”œâ”€â”€ results.py
-
-â”‚   â””â”€â”€ storage.py
-
-â”‚
-
-â”œâ”€â”€ renderer/
-
-â”‚   â”œâ”€â”€ svg_renderer.py
-
-â”‚   â””â”€â”€ geometry_renderer.py
-
-â”‚
-
-â”œâ”€â”€ templates/
-
-â”‚   â”œâ”€â”€ index.html
-
-â”‚   â”œâ”€â”€ start.html
-
-â”‚   â””â”€â”€ leaderboard.html
-
-â”‚
-
-â”œâ”€â”€ static/
-
-â”‚   â””â”€â”€ style.css
-
-â”‚
-
-â”œâ”€â”€ data/
-
-â”‚
-
-â”œâ”€â”€ tests/
-
-â”‚
-
-â”œâ”€â”€ web/
-
-â”‚
-
-â”œâ”€â”€ requirements.txt
-
-â”œâ”€â”€ pytest.ini
-
-â”œâ”€â”€ LICENSE
-
-â””â”€â”€ README.md
-
-```
+|-- app.py
+|-- engine/
+|   |-- generator.py
+|   |-- rules.py
+|   |-- composite_rules.py
+|   |-- option_generator.py
+|   |-- solver.py
+|   |-- validator.py
+|   |-- matrix_generator.py
+|   |-- matrix_option_generator.py
+|   |-- matrix_solver.py
+|   |-- matrix_validator.py
+|   |-- geometry_generator.py
+|   |-- geometry_option_generator.py
+|   |-- geometry_solver.py
+|   |-- geometry_validator.py
+|   |-- results.py
+|   `-- storage.py
+|-- renderer/
+|   |-- svg_renderer.py
+|   `-- geometry_renderer.py
+|-- templates/
+|   |-- index.html
+|   |-- start.html
+|   `-- leaderboard.html
+|-- static/
+|   `-- style.css
+|-- data/
+|-- tests/
+|-- web/
+|-- requirements.txt
+|-- pytest.ini
+|-- LICENSE
+`-- README.md
 
 
 
@@ -661,5 +600,6 @@ Computer Engineering Student
 
 
 [GitHub](https://github.com/sophiedlk)
+
 
 
