@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شروع آزمون هوش</title>
+
+    <style>
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f4f6fb;
+            color: #20243a;
+            margin: 0;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 80px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(30, 40, 80, 0.08);
+        }
+
+        h1 {
+            color: #3346a8;
+            text-align: center;
+        }
+
+        p {
+            line-height: 1.9;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd2e3;
+            border-radius: 8px;
+            font: inherit;
+            margin-bottom: 18px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #3346a8;
+            color: white;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #253783;
+        }
+
+        .error {
+            color: #b42318;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <h1>سامانهٔ آزمون هوش</h1>
+
+        <p>
+            به آزمون هوش خوش آمدی!
+            برای شروع، نام خودت را وارد کن.
+        </p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('start') }}" method="POST">
+            <label for="student_name">نام دانش‌آموز:</label>
+
+            <input
+                type="text"
+                id="student_name"
+                name="student_name"
+                maxlength="60"
+                required
+                autocomplete="name"
+                placeholder="نام خود را وارد کن"
+                value="{{ student_name or '' }}"
+            >
+
+            <button type="submit">شروع آزمون</button>
+        </form>
+    </main>
+</body>
+</html>

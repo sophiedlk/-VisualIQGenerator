@@ -1,0 +1,41 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Runtime data
+data/*.json
+data/*.tmp
+
+# Backup tests
+templates/tests_backup/
+
+# Generated previews and temporary files
+rotation_previews/
+symmetry_previews/
+geometry_preview.html
+geometry_answer.svg
+geometry_figure_*.svg
+visual_step_*.svg
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example

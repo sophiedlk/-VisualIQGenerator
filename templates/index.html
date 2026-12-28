@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>سامانه تولید سؤالات هوش</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <style>
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+            background: #f4f6fb;
+            color: #20243a;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(30, 40, 80, 0.08);
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        .sequence, .options {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .shape, .option {
+            text-align: center;
+            padding: 8px;
+            border: 1px solid #e0e4ef;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .shape svg,
+        .option svg {
+            display: block;
+            width: 120px;
+            height: 120px;
+            max-width: 100%;
+            flex-shrink: 0;
+        }
+
+        .matrix-shape {
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .matrix-shape svg {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+        }
+
+        .question-mark {
+            display: flex;
+            width: 100px;
+            height: 100px;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: bold;
+            color: #3346a8;
+        }
+
+        .option label {
+            display: block;
+            cursor: pointer;
+        }
+
+        .option input {
+            margin: 8px;
+        }
+
+        button, select {
+            font: inherit;
+            padding: 10px 16px;
+            border-radius: 8px;
+        }
+
+        button {
+            border: none;
+            background: #3346a8;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #253783;
+        }
+
+        button:disabled {
+            background: #9298b5;
+            cursor: not-allowed;
+        }
+
+        select {
+            border: 1px solid #ccd2e3;
+            background: white;
+            margin: 8px;
+        }
+
+        .feedback {
+            margin-top: 16px;
+            padding: 12px;
+            background: #eef1ff;
+            border-radius: 8px;
+        }
+
+        .hint {
+            color: #626981;
+            font-size: 14px;
+        }
+
+        .explanation {
+            margin-top: 18px;
+            padding: 14px;
+            background: #f0faf5;
+            border: 1px solid #ccebd9;
+            border-radius: 10px;
+            line-height: 1.9;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .stat-card {
+            padding: 16px 10px;
+            border: 1px solid #e0e4ef;
+            border-radius: 12px;
+            text-align: center;
+            background: #fafbff;
+        }
+
+        .stat-label {
+            display: block;
+            color: #626981;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3346a8;
+        }
+
+        .student-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .logout-button {
+            background: #626981;
+        }
+
+        .logout-button:hover {
+            background: #454b61;
+        }
+
+        .primary-link {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: #626981;
+            color: white;
+            text-decoration: none;
+        }
+
+        .number-shape,
+        .number-option {
+            min-width: 70px;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #3346a8;
+            direction: ltr;
+        }
+
+        .number-option {
+            min-width: 90px;
+            min-height: 60px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .matrix-shape svg {
+                max-width: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <section class="panel">
+            <div class="student-actions">
+                <div>
+                    <h1>سامانه تولید سؤالات هوش</h1>
+                    <p>
+                        دانش‌آموز:
+                        <strong>{{ session.get("student_name", "") }}</strong>
+                    </p>
+                </div>
+
+                <form action="{{ url_for('logout') }}" method="POST">
+                    <button type="submit" class="logout-button">
+                        خروج از آزمون
+                    </button>
+                </form>
+            </div>
+
+            <p>
+                به آزمون هوش خوش آمدی! الگو را بررسی کن و گزینهٔ درست را انتخاب کن.
+            </p>
+
+            <form action="{{ url_for('new_question') }}" method="POST">
+                <label for="difficulty">سطح دشواری سؤال:</label>
+
+                <select id="difficulty" name="difficulty">
+                    {% for level, title in difficulties.items() %}
+                        <option
+                            value="{{ level }}"
+                            {% if question.difficulty == level %}selected{% endif %}
+                        >
+                            {{ title }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">ساخت سؤال جدید</button>
+            </form>
+
+            <div style="margin-top: 16px;">
+                <a
+                    href="{{ url_for('leaderboard') }}"
+                    class="primary-link"
+                >
+                    مشاهده رتبه‌بندی دانش‌آموزان
+                </a>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>کارنامه من</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">کل پاسخ‌ها</span>
+                    <span class="stat-value">
+                        {{ student_stats.total_answered }}
+                    </span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">پاسخ صحیح</span>
+                    <span class="stat-value">
+                        {{ student_stats.correct }}
+                    </span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">پاسخ غلط</span>
+                    <span class="stat-value">
+                        {{ student_stats.incorrect }}
+                    </span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">درصد موفقیت</span>
+                    <span class="stat-value">
+                        {{ student_stats.percentage }}٪
+                    </span>
+                </div>
+            </div>
+
+            <p class="hint">
+                آمار پس از ثبت پاسخ هر سؤال به‌روزرسانی می‌شود.
+            </p>
+        </section>
+
+        <section class="panel">
+            <h2>سؤال</h2>
+
+            <p>{{ question.prompt }}</p>
+
+            <div class="sequence">
+                {% if question.rule_type == "matrix" %}
+                    <div class="shape matrix-shape">
+                        {{ matrix_svg | safe }}
+                    </div>
+
+                {% elif question.rule_type == "number" %}
+                    {% for number in question.sequence %}
+                        <div class="shape number-shape">
+                            {{ number }}
+                        </div>
+                    {% endfor %}
+
+                    <div class="shape">
+                        <div class="question-mark">؟</div>
+                    </div>
+
+                {% else %}
+                    {% for svg in sequence_svgs %}
+                        <div class="shape">
+                            {{ svg | safe }}
+                        </div>
+                    {% endfor %}
+
+                    <div class="shape">
+                        <div class="question-mark">؟</div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <p class="hint">
+                سطح فعلی:
+                {{ difficulties.get(question.difficulty, "متوسط") }}
+            </p>
+        </section>
+
+        <section class="panel">
+            <h2>گزینه‌ها</h2>
+
+            <form action="{{ url_for('index') }}" method="POST">
+                <input type="hidden" name="action" value="check">
+
+                <div class="options">
+                    {% for option in options %}
+                        <div class="option">
+                            <label>
+                                <div>
+                                    {% if question.rule_type == "number" %}
+                                        <div class="number-option">
+                                            {{ option }}
+                                        </div>
+                                    {% else %}
+                                        {{ option_svgs[option] | safe }}
+                                    {% endif %}
+                                </div>
+
+                                <input
+                                    type="radio"
+                                    name="option"
+                                    value="{{ option }}"
+                                    {% if selected_option|string == option|string %}checked{% endif %}
+                                    {% if session.get("answered", false) %}disabled{% endif %}
+                                >
+
+                                گزینهٔ {{ loop.index }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <p style="text-align: center; margin-top: 20px;">
+                    <button
+                        type="submit"
+                        {% if session.get("answered", false) %}disabled{% endif %}
+                    >
+                        بررسی پاسخ
+                    </button>
+                </p>
+            </form>
+
+            {% if feedback %}
+                <div class="feedback" role="status">
+                    {{ feedback }}
+                </div>
+            {% endif %}
+
+            {% if session.get("answered", false) %}
+                <div class="explanation">
+                    <strong>توضیح الگو:</strong>
+                    {{ question.explanation }}
+                </div>
+
+                <p class="hint">
+                    برای پاسخ دادن به سؤال بعدی، روی «ساخت سؤال جدید» بزن.
+                </p>
+            {% endif %}
+        </section>
+
+    </main>
+</body>
+</html>

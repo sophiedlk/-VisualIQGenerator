@@ -1,0 +1,170 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #202738;
+}
+
+.container {
+    width: min(900px, 92%);
+    margin: 50px auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #3346a8;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #687087;
+}
+
+.question-card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.instruction {
+    color: #687087;
+    margin-bottom: 25px;
+}
+
+.sequence {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.angle-card {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #dce1ed;
+    border-radius: 12px;
+    background: #f8f9fc;
+    overflow: hidden;
+}
+
+.angle-card svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.missing {
+    border: 2px dashed #6675d9;
+    color: #3346a8;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.arrow {
+    color: #9299aa;
+    font-size: 22px;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid #dce1ed;
+    border-radius: 10px;
+    cursor: pointer;
+    min-width: 0;
+}
+
+.option:hover {
+    background: #f1f3ff;
+    border-color: #6675d9;
+}
+
+.option input {
+    flex-shrink: 0;
+}
+
+.option svg {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #3346a8;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #27378b;
+}
+
+.secondary-button {
+    background: #e9ecf8;
+    color: #3346a8;
+}
+
+.secondary-button:hover {
+    background: #dce2f7;
+}
+
+.feedback {
+    padding: 12px;
+    background: #f1f3ff;
+    border-radius: 8px;
+    text-align: center;
+}
+
+@media (max-width: 500px) {
+    .container {
+        margin: 20px auto;
+    }
+
+    .question-card {
+        padding: 18px;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    .angle-card {
+        width: 58px;
+        height: 58px;
+    }
+
+    .option svg {
+        width: 58px;
+        height: 58px;
+    }
+}

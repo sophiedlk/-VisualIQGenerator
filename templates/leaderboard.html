@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رتبه‌بندی دانش‌آموزان</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <style>
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            margin: 0;
+            padding: 24px;
+            background: #f4f6fb;
+            color: #20243a;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(30, 40, 80, 0.08);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th, td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #e0e4ef;
+        }
+
+        th {
+            background: #eef1ff;
+            color: #3346a8;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 24px;
+            color: #626981;
+            line-height: 2;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        a.button {
+            display: inline-block;
+            font: inherit;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: #3346a8;
+            color: white;
+            text-decoration: none;
+        }
+
+        a.button:hover {
+            background: #253783;
+        }
+
+        .hint {
+            color: #626981;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <section class="panel">
+            <h1>رتبه‌بندی دانش‌آموزان</h1>
+
+            <p>
+                رتبه‌ها بر اساس درصد پاسخ‌های صحیح محاسبه شده‌اند.
+            </p>
+
+            <p class="hint">
+                برای ورود به جدول، هر دانش‌آموز باید حداقل به ۱۰ سؤال پاسخ داده باشد.
+            </p>
+
+            {% if students %}
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>رتبه</th>
+                                <th>نام دانش‌آموز</th>
+                                <th>تعداد پاسخ‌ها</th>
+                                <th>پاسخ صحیح</th>
+                                <th>پاسخ غلط</th>
+                                <th>درصد موفقیت</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for student in students %}
+                                <tr>
+                                    <td>{{ student.rank }}</td>
+                                    <td>{{ student.student_name }}</td>
+                                    <td>{{ student.total_answered }}</td>
+                                    <td>{{ student.correct }}</td>
+                                    <td>{{ student.incorrect }}</td>
+                                    <td>{{ student.percentage }}٪</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty">
+                    هنوز دانش‌آموزی شرایط ورود به رتبه‌بندی را ندارد.
+                    <br>
+                    هر دانش‌آموز باید حداقل به ۱۰ سؤال پاسخ داده باشد.
+                </div>
+            {% endif %}
+        </section>
+
+        <section class="panel">
+            <div class="buttons">
+                <a class="button" href="{{ url_for('index') }}">
+                    بازگشت به آزمون
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
